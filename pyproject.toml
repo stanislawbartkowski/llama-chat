@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llama-chat"
+version = "0.1.0"
+description = "Chat with a local GGUF model through llama-cpp-python"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Pinned: llama_chat.py uses llama-cpp-python's low-level state API,
+    # which can change between releases.
+    "llama-cpp-python==0.3.38",
+]
+
+[project.scripts]
+llama-chat = "llama_chat:main"
+
+[tool.setuptools]
+package-dir = { "" = "package" }
+py-modules = ["llama_chat"]
